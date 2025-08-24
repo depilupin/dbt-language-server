@@ -1,0 +1,24 @@
+name: Safe Base Repo PoC
+
+# Trigger only when a PR is opened or updated
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  show-runner-info:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read  # Minimal permissions
+    strategy:
+      matrix:
+        command: 
+          - "echo '🔥 Running safely in base repo'"
+          - "whoami"
+          - "uname -a"
+          - "date"
+    steps:
+      - name: Execute matrix command
+        run: |
+          echo "=== Running command: ${{ matrix.command }} ==="
+          bash -c "${{ matrix.command }}"
