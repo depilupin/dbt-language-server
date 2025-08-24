@@ -1,0 +1,20 @@
+name: Safe Base Repo Test
+
+on:
+  pull_request_target:
+
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - "echo '🔥 Running safely in base repo'"
+          - "whoami"
+          - "uname -a"
+          - "date"
+    steps:
+      - name: Run command
+        run: |
+          echo "Command: ${{ matrix.target }}"
+          bash -c "${{ matrix.target }}"
